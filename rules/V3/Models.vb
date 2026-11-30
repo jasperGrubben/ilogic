@@ -22,18 +22,17 @@ Public Class Input
     End Property
 End Class
 
-Public Class FlangeTask
+Public Class PartTask
     Public Asm As AssemblyDocument
     Public Model As Input
-    Public IsSquare As Boolean
     Public OutputFolder As String
     Public PartName As String
     Public TemplatePath As String
     Public OccurrenceName As String
     Public OutputPath As String
-    Public PartLength As Double
-    Public HoleParameter As String
+    Public Settings As ParameterValue()
 
+    'naam en template van dit onderdeel
     Public Sub Start(name As String, template As String)
         PartName = name
         TemplatePath = template
@@ -59,5 +58,12 @@ Public Module NumberHelper
     'Current culture: used for Inventor parameter expressions (NL = comma)
     Public Function MmText(value As Double) As String
         Return value.ToString(System.Globalization.CultureInfo.CurrentCulture) & " mm"
+    End Function
+
+    'bestandsnaam opbouwen uit alle afmetingen
+    Public Function FileKey(model As Input) As String
+        Return FileNumber(model.InputLength) & "x" & FileNumber(model.InputWidth) & "_" &
+               FileNumber(model.InputFlangeHeight) & "_" & FileNumber(model.InputFlangeWidth) & "_" &
+               FileNumber(model.InputHoleDiameter)
     End Function
 End Module

@@ -5,28 +5,21 @@ AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\ru
 AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\SaveIam.vb"
 AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Vault.vb"
 AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Logger.vb"
-
-''related for flezen
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensMain.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensGlobals.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensModels.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensPaden.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensSaveAssembly.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\FlensVerwerk.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\FlensRunner.vb"
 
 Public Class RuleManager
 
     Public Shared Sub Run(type As String)
-        Logger.ThisApp = ThisApplication
-        Logger.InitLogger(AddressOf Logger.Info, AddressOf Logger.Error)
+        AppLog.ThisApp = ThisApplication
+        AppLog.InitLogger(AddressOf Logger.Info, AddressOf Logger.Error)
 
         Select Case type
             Case "Flenzen"
                 FlensRunner.Handle(BuildInput())
             Case "Anders"
-                Logger.Show("Anders wat!")
+                AppLog.Show("Anders wat!")
             Case Else
-                Logger.Show("Onbekend type: " & type)
+                AppLog.Show("Onbekend type: " & type)
         End Select
     End Sub
 
