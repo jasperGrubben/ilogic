@@ -24,11 +24,11 @@ Public Class RuleManager
 
     Private Shared Function BuildInput() As Input
         Return New Input With {
-            .InputLength = Parameter("InputLengte"),
-            .InputWidth = Parameter("InputBreedte"),
-            .InputFlangeHeight = Parameter("InputFlensHoogte"),
-            .InputFlangeWidth = Parameter("InputFlensBreedte"),
-            .InputHoleDiameter = Parameter("InputGatDia")
+            new InputLength = Parameter("InputLengte"),
+            new InputWidth = Parameter("InputBreedte"),
+            new InputFlangeHeight = Parameter("InputFlensHoogte"),
+            new InputFlangeWidth = Parameter("InputFlensBreedte"),
+            new InputHoleDiameter = Parameter("InputGatDia")
         }
     End Function
 
