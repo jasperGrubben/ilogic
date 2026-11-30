@@ -11,17 +11,19 @@ Public Module SaveIam
             System.IO.Directory.CreateDirectory(outputFolder)
         End If
 
-        Dim targetPath = TargetPath(task)
+        'let op: niet targetPath noemen, VB is niet case-sensitive en
+        'botsat dan met de functie TargetPath
+        Dim copyPath = TargetPath(task)
 
-        If System.IO.File.Exists(targetPath) Then
-            UpdateCopy(targetPath, task.Model)
+        If System.IO.File.Exists(copyPath) Then
+            UpdateCopy(copyPath, task.Model)
             Return
         End If
 
-        asm.SaveAs(targetPath, False)
-        UpdateCopy(targetPath, task.Model)
+        asm.SaveAs(copyPath, False)
+        UpdateCopy(copyPath, task.Model)
 
-        'CheckInCopy(targetPath) ' nog niet actief
+        'CheckInCopy(copyPath) ' nog niet actief
     End Sub
 
     'bestandsnaam van de assembly copie
@@ -73,8 +75,8 @@ Public Module SaveIam
         }
     End Function
 
-    'Uitgebreide check-in, nog niet actief. Activeer door de regels hierboven
-    '(in SaveCopy) en hieronder te uncommenten.
+    'Uitgebreide check-in, nog niet actief. Activeer door de regel hierboven
+    '(in SaveCopy) en deze sub te uncommenten.
     'Public Sub CheckInCopy(targetPath As String)
     '    If Not Files.Exists(targetPath) Then
     '        AppLog.Show("Assembly copy not found: " & targetPath)

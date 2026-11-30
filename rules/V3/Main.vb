@@ -7,14 +7,14 @@ AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\ru
 AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Logger.vb"
 AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\FlensRunner.vb"
 
+'Parameter() en ThisApplication zijn alleen in de regel zelf bereikbaar,
+'niet in de klas hieronder. Daarom wordt de Input in Sub Main opgebouwd.
 Public Class RuleManager
 
-    Public Shared Sub Run(type As String)
-        AppLog.ThisApp = ThisApplication
-
+    Public Shared Sub Run(type As String, model As Input)
         Select Case type
             Case "Flenzen"
-                FlensRunner.Handle(BuildInput())
+                FlensRunner.Handle(model)
             Case "Anders"
                 AppLog.Show("Anders wat!")
             Case Else
@@ -22,18 +22,18 @@ Public Class RuleManager
         End Select
     End Sub
 
-    Private Shared Function BuildInput() As Input
-        Return New Input With {
-            new InputLength = Parameter("InputLengte"),
-            new InputWidth = Parameter("InputBreedte"),
-            new InputFlangeHeight = Parameter("InputFlensHoogte"),
-            new InputFlangeWidth = Parameter("InputFlensBreedte"),
-            new InputHoleDiameter = Parameter("InputGatDia")
-        }
-    End Function
-
 End Class
 
 Sub Main()
-    RuleManager.Run(Parameter("Type"))
+    AppLog.ThisApp = ThisApplication
+
+    Dim model As New Input With {
+        .InputLength = Parameter("InputLengte"),
+        .InputWidth = Parameter("InputBreedte"),
+        .InputFlangeHeight = Parameter("InputFlensHoogte"),
+        .InputFlangeWidth = Parameter("InputFlensBreedte"),
+        .InputHoleDiameter = Parameter("InputGatDia")
+    }
+
+    RuleManager.Run(Parameter("Type"), model)
 End Sub
