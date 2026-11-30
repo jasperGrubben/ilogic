@@ -1,9 +1,8 @@
-Imports Inventor
 Imports System.Globalization
 
 Public Module SaveIam
     'copieren en opnieuw opslaan
-    Public Sub SaveCopy(asm As AssemblyDocument, task As PartTask)
+    Public Sub SaveCopy(asm As Inventor.AssemblyDocument, task As PartTask)
         Dim outputFolder = task.OutputFolder
         If String.IsNullOrWhiteSpace(outputFolder) Then
             Throw New ArgumentException("Output folder is required.")
@@ -12,8 +11,7 @@ Public Module SaveIam
             System.IO.Directory.CreateDirectory(outputFolder)
         End If
 
-        Dim targetPath As String = System.IO.Path.Combine(outputFolder,
-            "Samenstelling_" & NumberHelper.FileKey(task.Model) & ".iam")
+        Dim targetPath = TargetPath(task)
 
         If System.IO.File.Exists(targetPath) Then
             UpdateCopy(targetPath, task.Model)
@@ -22,13 +20,21 @@ Public Module SaveIam
 
         asm.SaveAs(targetPath, False)
         UpdateCopy(targetPath, task.Model)
+
+        'CheckInCopy(targetPath) ' nog niet actief
     End Sub
+
+    'bestandsnaam van de assembly copie
+    Private Function TargetPath(task As PartTask) As String
+        Return System.IO.Path.Combine(task.OutputFolder,
+            "Samenstelling_" & NumberHelper.FileKey(task.Model) & ".iam")
+    End Function
 
     'de gecopieerde bijwerken
     Private Sub UpdateCopy(targetPath As String, model As Input)
-        Dim copiedAsm As AssemblyDocument = Nothing
+        Dim copiedAsm As Inventor.AssemblyDocument = Nothing
         Try
-            copiedAsm = CType(AppLog.ThisApp.Documents.Open(targetPath, False), AssemblyDocument)
+            copiedAsm = CType(AppLog.ThisApp.Documents.Open(targetPath, False), Inventor.AssemblyDocument)
             ApplyModel(copiedAsm, model)
             copiedAsm.Update()
             copiedAsm.Save()
@@ -41,14 +47,14 @@ Public Module SaveIam
     End Sub
 
     'aanpassing in de file
-    Private Sub ApplyModel(asmDoc As AssemblyDocument, model As Input)
+    Private Sub ApplyModel(asmDoc As Inventor.AssemblyDocument, model As Input)
         For Each setting As ParameterValue In MapModel(model)
             SetParameter(asmDoc, setting)
         Next
     End Sub
 
     'Oplossing glitch kan bestaande niet vinden
-    Private Sub SetParameter(asmDoc As AssemblyDocument, setting As ParameterValue)
+    Private Sub SetParameter(asmDoc As Inventor.AssemblyDocument, setting As ParameterValue)
         Try
             asmDoc.ComponentDefinition.Parameters.Item(setting.Name).Expression =
                 setting.Value.ToString(CultureInfo.CurrentCulture) & " mm"
@@ -66,4 +72,18 @@ Public Module SaveIam
             New ParameterValue("InputGatDia", model.InputHoleDiameter)
         }
     End Function
+
+    'Uitgebreide check-in, nog niet actief. Activeer door de regels hierboven
+    '(in SaveCopy) en hieronder te uncommenten.
+    'Public Sub CheckInCopy(targetPath As String)
+    '    If Not Files.Exists(targetPath) Then
+    '        AppLog.Show("Assembly copy not found: " & targetPath)
+    '        Return
+    '    End If
+    '    If Not Vault.CheckInFile(targetPath) Then
+    '        AppLog.Show("Check-in failed: " & targetPath)
+    '        Return
+    '    End If
+    '    AppLog.Info("Checked in: " & targetPath)
+    'End Sub
 End Module

@@ -1,5 +1,3 @@
-Imports Inventor
-
 Public Module Compair
     'de functie die de uitwisseling doet
     Public Function ProcessTask(task As PartTask) As Boolean
@@ -28,7 +26,7 @@ Public Module Compair
 
     Private Function FindOccurrence(task As PartTask) As Boolean
         For Each candidate As String In Candidates(task.PartName)
-            For Each occ As ComponentOccurrence In task.Asm.ComponentDefinition.Occurrences
+            For Each occ As Inventor.ComponentOccurrence In task.Asm.ComponentDefinition.Occurrences
                 If NameMatches(occ.Name, candidate) Then
                     task.OccurrenceName = occ.Name
                     Return True
@@ -69,9 +67,9 @@ Public Module Compair
     End Function
 
     Private Sub ConfigurePart(task As PartTask)
-        Dim partDoc As PartDocument = Nothing
+        Dim partDoc As Inventor.PartDocument = Nothing
         Try
-            partDoc = CType(AppLog.ThisApp.Documents.Open(task.OutputPath, False), PartDocument)
+            partDoc = CType(AppLog.ThisApp.Documents.Open(task.OutputPath, False), Inventor.PartDocument)
             ApplySettings(partDoc, task)
             Files.CheckWritable(task.OutputPath)
             partDoc.Update()
@@ -89,8 +87,8 @@ Public Module Compair
         End Try
     End Sub
 
-    Private Sub ApplySettings(partDoc As PartDocument, task As PartTask)
-        Dim parameters As Parameters = partDoc.ComponentDefinition.Parameters
+    Private Sub ApplySettings(partDoc As Inventor.PartDocument, task As PartTask)
+        Dim parameters As Inventor.Parameters = partDoc.ComponentDefinition.Parameters
         For Each setting As ParameterValue In task.Settings
             parameters.Item(setting.Name).Expression = NumberHelper.MmText(setting.Value)
         Next

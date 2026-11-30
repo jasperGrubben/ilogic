@@ -1,5 +1,3 @@
-Imports Inventor
-
 Public Module Vault
     'vault item handling
     Public Function CheckOutFile(filePath As String) As Boolean

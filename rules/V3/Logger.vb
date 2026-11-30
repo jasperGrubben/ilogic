@@ -1,23 +1,16 @@
-Imports Inventor
-
-'App state en logging. Module heet AppLog zodat de ingebouwde iLogic
-'Logger (Logger.Info / Logger.Error) bereikbaar blijft in de hoofdregel.
+'App state en logging. Bewust geen Imports Inventor: in de samengevoegde rule
+'compilatie schaduwt die de iLogic built-ins (Parameter, Logger, ...).
+'De ingebouwde Logger kan niet via AddressOf worden doorgegeven, dus AppLog
+'heeft eigen logfuncties.
 Public Module AppLog
     Public ThisApp As Inventor.Application
-    Public LogInfo As Action(Of String)
-    Public LogError As Action(Of String)
-
-    Public Sub InitLogger(info As Action(Of String), errorHandler As Action(Of String))
-        LogInfo = info
-        LogError = errorHandler
-    End Sub
 
     Public Sub Info(message As String)
-        If LogInfo IsNot Nothing Then LogInfo(message)
+        System.Diagnostics.Debug.WriteLine("[INFO] " & message)
     End Sub
 
     Public Sub [Error](message As String)
-        If LogError IsNot Nothing Then LogError(message)
+        System.Diagnostics.Debug.WriteLine("[ERROR] " & message)
     End Sub
 
     Public Sub Show(message As String)

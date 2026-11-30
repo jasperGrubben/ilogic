@@ -1,5 +1,3 @@
-Imports Inventor
-
 Public Class FlensRunner
 
     Public Shared Sub Handle(model As Input)
@@ -11,12 +9,12 @@ Public Class FlensRunner
         Dim data As New Data()
         If Not data.Validate(model) Then Return
 
-        If Not TypeOf AppLog.ThisApp.ActiveDocument Is AssemblyDocument Then
+        If Not TypeOf AppLog.ThisApp.ActiveDocument Is Inventor.AssemblyDocument Then
             AppLog.Show("This rule must run from an assembly document.")
             Return
         End If
 
-        Dim asm = CType(AppLog.ThisApp.ActiveDocument, AssemblyDocument)
+        Dim asm = CType(AppLog.ThisApp.ActiveDocument, Inventor.AssemblyDocument)
         Dim yTemplate = If(model.IsSquare, data.TemplateX, data.TemplateY)
 
         Dim yTask = NewTask(asm, model)
@@ -34,7 +32,7 @@ Public Class FlensRunner
     End Sub
 
     'nieuwe taak met de flens parameter instellingen
-    Private Shared Function NewTask(asm As AssemblyDocument, model As Input) As PartTask
+    Private Shared Function NewTask(asm As Inventor.AssemblyDocument, model As Input) As PartTask
         Dim hole As String = If(model.IsSquare, "d134", "d87")
         Return New PartTask With {
             .Asm = asm,
@@ -56,7 +54,7 @@ Public Class FlensRunner
     End Function
 
     Private Shared Sub ReplaceOccurrences(task As PartTask)
-        For Each occ As ComponentOccurrence In task.Asm.ComponentDefinition.Occurrences
+        For Each occ As Inventor.ComponentOccurrence In task.Asm.ComponentDefinition.Occurrences
             If occ.Name = task.OccurrenceName Then
                 occ.Replace(task.OutputPath, False)
             End If

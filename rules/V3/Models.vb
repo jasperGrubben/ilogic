@@ -1,5 +1,3 @@
-Imports Inventor
-
 Public Class Input
     Public Property InputLength As Double
     Public Property InputWidth As Double
@@ -23,7 +21,7 @@ Public Class Input
 End Class
 
 Public Class PartTask
-    Public Asm As AssemblyDocument
+    Public Asm As Inventor.AssemblyDocument
     Public Model As Input
     Public OutputFolder As String
     Public PartName As String

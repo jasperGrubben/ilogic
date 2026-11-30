@@ -11,7 +11,6 @@ Public Class RuleManager
 
     Public Shared Sub Run(type As String)
         AppLog.ThisApp = ThisApplication
-        AppLog.InitLogger(AddressOf Logger.Info, AddressOf Logger.Error)
 
         Select Case type
             Case "Flenzen"
