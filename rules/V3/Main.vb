@@ -1,23 +1,21 @@
-'add all used by nessery
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Compair.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Data.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Models.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\SaveIam.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Vault.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Logger.vb"
-AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\FlensRunner.vb"
+'Framework entry. AddVbFile: Core eerst, daarna de features.
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Core\Log.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Core\Files.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Core\Models.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Core\RuleHost.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Flenzen\FlensData.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Flenzen\Compair.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Flenzen\Vault.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Flenzen\SaveIam.vb"
+AddVbFile "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\V2\ilogic\rules\V3\Flenzen\FlensRunner.vb"
 
 Public Class RuleManager
-    Public Shared Sub Run(type As String, model As Input)
-        Select Case type
-            Case "Flenzen"
-                FlensRunner.Handle(model)
-            Case "Anders"
-                AppLog.Show("Anders wat!")
-            Case Else
-                AppLog.Show("Onbekend type: " & type)
-        End Select
+
+    'nieuwe types hier registreren
+    Public Shared Sub Configure(host As RuleHost)
+        host.Register("Flenzen", AddressOf FlensRunner.Handle)
     End Sub
+
 End Class
 
 Sub Main()
@@ -30,5 +28,8 @@ Sub Main()
         .InputFlangeWidth = Parameter("InputFlensBreedte"),
         .InputHoleDiameter = Parameter("InputGatDia")
     }
-    RuleManager.Run(Parameter("Type"), model)
+
+    Dim host As New RuleHost()
+    RuleManager.Configure(host)
+    host.Run(Parameter("Type"), model)
 End Sub
