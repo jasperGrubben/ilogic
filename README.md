@@ -1,43 +1,39 @@
-# MyInventorLogic
+# ilogic
 
-C# logic DLL for Autodesk Inventor, called from thin iLogic shims.
-All real code lives here (C#, .NET Framework 4.8). The iLogic rules in
-documents only parse input and call into this DLL.
+Autodesk Inventor automation: flange (Flenzen) assembly processing, with Vault
+checkout, template-based part generation and assembly save copies.
 
-## Layout
+Two implementations of the same framework, side by side:
 
-```
-src/MyInventorLogic/   C# class library (RuleRunner entry point)
-rules/                 VB shims to paste into iLogic rules
-.gitignore             standard Visual Studio ignores
-```
+- `rules/V3/` : VB framework, loaded in documents via `AddVbFile` from the
+  `L:\CAD_Conf2025\...` rule folder. The currently active one.
+- `src/` : C# class library (net48) + `shims/` + tests. The C# port.
 
-## Setup (once)
+## Framework shape (both versions)
 
-1. Open `src/MyInventorLogic/MyInventorLogic.csproj`.
-2. Set `InventorBin` to your Inventor Bin folder, e.g.
-   `C:\Program Files\Autodesk\Inventor 2026\Bin`.
-3. Build in Release: `dotnet build -c Release`.
-   The build target copies `MyInventorLogic.dll` into `Bin\iLogicAdd\`.
-   User DLLs must all live in one folder (that one, or a folder
-   registered in iLogic Configuration > DLL list).
+- Core: dispatch host, input/task models, file helpers, logging.
+- Features register a runner per type name; the document rule stays a thin shim.
+- Adding a type: one runner file + one registration line.
 
-## Using a rule
+## Build the C# version
 
-Paste a shim from `rules/` into an iLogic rule:
+1. Install the .NET SDK (8.x) and the C# Dev Kit extension in VS Code.
+2. Set `InventorBin` in `src/MyInventorLogic/MyInventorLogic.csproj` to your
+   Inventor Bin folder.
+3. `dotnet build src/MyInventorLogic -c Release`
+   The DLL is copied to `$(InventorBin)\iLogicAdd` automatically.
+4. `dotnet test tests/MyInventorLogic.Tests`
 
-```vb
-AddReference "MyInventorLogic"
+## Run it
 
-Sub Main()
-    MyInventorLogic.RuleRunner.Run(ThisDoc.Document)
-End Sub
-```
+Paste `shims/Main.vb` into the document iLogic rule. It reads the parameters,
+builds the `Input` model, and calls `Bootstrap.Run(type, model)`.
 
 ## Conventions
 
-- One public static method per rule in `RuleRunner`, max 2 arguments.
+- One public entry per feature, max 2 arguments per function.
 - Units: the Inventor API works in internal units (cm, cm^2, radian).
-  Convert at the DLL boundary, see `Params.cs`.
-- Debugging: build to `iLogicAdd`, then in Visual Studio set
-  `Inventor.exe` as Start external program. Breakpoints just work.
+- No `Imports Inventor` in merged rule files; the DLL version references
+  `Inventor.*` explicitly. Keep it that way to avoid built-in shadowing.
+- Debugging: build to `iLogicAdd`, then attach to `Inventor.exe` (or set it as
+  Start external program in Visual Studio). Breakpoints just work.
