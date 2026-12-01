@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net11</TargetFramework>
     <LangVersion>latest</LangVersion>
     <RootNamespace>MyInventorLogic</RootNamespace>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <!-- Adjust to your Inventor version -->
-    <InventorBin>C:\Program Files\Autodesk\Inventor 2026\Bin</InventorBin>
+    <InventorBin>C:\Program Files\Autodesk\Inventor 2025\Bin</InventorBin>
   </PropertyGroup>
 
   <ItemGroup>

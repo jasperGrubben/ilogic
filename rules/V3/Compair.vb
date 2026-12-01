@@ -59,6 +59,7 @@ Public Module Compair
             Return True
         End If
         If Not Files.IsLocked(task.OutputPath) Then Return True
+        'Disabled 2/2 Vaul.vb/ Compair.vb
         If Not Vault.CheckOutFile(task.OutputPath) Then
             AppLog.Show("Checkout failed: " & task.OutputPath)
             Return False

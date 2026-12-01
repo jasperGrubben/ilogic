@@ -1,12 +1,13 @@
 Public Module Vault
-    'vault item handling
+    'vault item handling 
+    'DISABLE 1/2 Vaul.vb/ Compair.vb
     Public Function CheckOutFile(filePath As String) As Boolean
         Return Execute(filePath, "VaultCheckoutTop")
     End Function
 
-    Public Function CheckInFile(filePath As String) As Boolean
-        Return Execute(filePath, "VaultCheckinTop")
-    End Function
+    'Public Function CheckInFile(filePath As String) As Boolean
+    '    Return Execute(filePath, "VaultCheckinTop")
+    'End Function
 
     'execute the Vault command
     Private Function Execute(filePath As String, commandId As String) As Boolean

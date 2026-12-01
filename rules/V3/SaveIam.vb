@@ -41,6 +41,7 @@ Public Module SaveIam
             copiedAsm.Update()
             copiedAsm.Save()
             AppLog.Info("Saved assembly copy: " & targetPath)
+        'mogelijk alleen geldig bij het bewerken in het nieuwe bestand. Oplossing is uitchecken.
         Catch ex As Exception When ex.HResult = &H80004005
             AppLog.Info("Inventor save failed with E_FAIL; skipping save to avoid corrupt state.")
         Finally
@@ -48,14 +49,14 @@ Public Module SaveIam
         End Try
     End Sub
 
-    'aanpassing in de file
+    'aanpassing in de file zelf
     Private Sub ApplyModel(asmDoc As Inventor.AssemblyDocument, model As Input)
         For Each setting As ParameterValue In MapModel(model)
             SetParameter(asmDoc, setting)
         Next
     End Sub
 
-    'Oplossing glitch kan bestaande niet vinden
+    'Oplossing van glitch kan een bestaande niet vinden
     Private Sub SetParameter(asmDoc As Inventor.AssemblyDocument, setting As ParameterValue)
         Try
             asmDoc.ComponentDefinition.Parameters.Item(setting.Name).Expression =
@@ -65,6 +66,7 @@ Public Module SaveIam
         End Try
     End Sub
 
+    'functies van ingegeven naar model.
     Private Function MapModel(model As Input) As ParameterValue()
         Return New ParameterValue() {
             New ParameterValue("InputLengte", model.InputLength),
@@ -75,8 +77,7 @@ Public Module SaveIam
         }
     End Function
 
-    'Uitgebreide check-in, nog niet actief. Activeer door de regel hierboven
-    '(in SaveCopy) en deze sub te uncommenten.
+    'In vault.vb gecommend
     'Public Sub CheckInCopy(targetPath As String)
     '    If Not Files.Exists(targetPath) Then
     '        AppLog.Show("Assembly copy not found: " & targetPath)

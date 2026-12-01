@@ -53,7 +53,6 @@ Public Module NumberHelper
         Return value.ToString(System.Globalization.CultureInfo.InvariantCulture)
     End Function
 
-    'Current culture: used for Inventor parameter expressions (NL = comma)
     Public Function MmText(value As Double) As String
         Return value.ToString(System.Globalization.CultureInfo.CurrentCulture) & " mm"
     End Function
