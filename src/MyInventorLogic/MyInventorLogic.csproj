@@ -7,28 +7,24 @@
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <RootNamespace>MyInventorLogic</RootNamespace>
+    <!-- Inventor and its interop are 64-bit only -->
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- Inventor API assemblies come from the SDK package (2025/2026/2027) -->
+    <InventorVersion>2025</InventorVersion>
     <!-- Local Inventor install; when present the DLL is copied to iLogicAdd on build -->
     <InventorBin Condition="'$(InventorBin)' == ''">C:\Program Files\Autodesk\Inventor 2025\Bin</InventorBin>
-    <HaveLocalInterop Condition="Exists('$(InventorBin)\Autodesk.Inventor.Interop.dll')">true</HaveLocalInterop>
   </PropertyGroup>
 
-  <!-- CI / machines without Inventor: compile-time interop reference assemblies -->
-  <ItemGroup Condition="'$(HaveLocalInterop)' != 'true'">
-    <PackageReference Include="TylerWarner.Inventor.Api.Interop" Version="2025.*" />
-  </ItemGroup>
-
-  <ItemGroup Condition="'$(HaveLocalInterop)' == 'true'">
-    <Reference Include="Autodesk.Inventor.Interop">
-      <HintPath>$(InventorBin)\Autodesk.Inventor.Interop.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
+  <ItemGroup>
+    <PackageReference Include="Autodesk.Inventor.Sdk" Version="2.0.3" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="MyInventorLogic.Tests" />
   </ItemGroup>
 
-  <Target Name="CopyToIlogicAdd" AfterTargets="Build" Condition="'$(HaveLocalInterop)' == 'true'">
+  <Target Name="CopyToIlogicAdd" AfterTargets="Build"
+          Condition="Exists('$(InventorBin)\Autodesk.Inventor.Interop.dll')">
     <Copy SourceFiles="$(TargetPath)"
           DestinationFolder="$(InventorBin)\iLogicAdd"
           SkipUnchangedFiles="true" />

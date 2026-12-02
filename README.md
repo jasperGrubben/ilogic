@@ -22,12 +22,11 @@ Inventor 2025 hosts .NET 8, so the library targets `net8.0-windows`
 
 1. Install the .NET SDK (8.x) and the C# Dev Kit extension in VS Code.
 2. `dotnet build src/MyInventorLogic -c Release`
+   - The Inventor API assemblies come from the `Autodesk.Inventor.Sdk` NuGet
+     package (Autodesk DLLs, redistributed for development convenience;
+     `InventorVersion` picks 2025/2026/2027). No local Inventor needed.
    - On a machine with Inventor: adjust `InventorBin` in the csproj; the DLL
      is copied to `$(InventorBin)\iLogicAdd` automatically.
-   - Without Inventor installed (CI): the interop comes from the
-     `TylerWarner.Inventor.Api.Interop` NuGet package (unofficial,
-     compile-time reference assemblies only; Inventor supplies the real one
-     at runtime).
 3. `dotnet test tests/MyInventorLogic.Tests`
 
 CI: `.github/workflows/build.yml` builds and tests every push/PR to main.
