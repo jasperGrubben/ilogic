@@ -1,32 +1,34 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <!-- Inventor 2025 hosts .NET 8; Inventor 2024 and older host .NET Framework 4.8 -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>latest</LangVersion>
     <Nullable>disable</Nullable>
     <RootNamespace>MyInventorLogic</RootNamespace>
-    <!-- Adjust to your Inventor version -->
-    <InventorBin>C:\Program Files\Autodesk\Inventor 2026\Bin</InventorBin>
+    <!-- Local Inventor install; when present the DLL is copied to iLogicAdd on build -->
+    <InventorBin Condition="'$(InventorBin)' == ''">C:\Program Files\Autodesk\Inventor 2025\Bin</InventorBin>
+    <HaveLocalInterop Condition="Exists('$(InventorBin)\Autodesk.Inventor.Interop.dll')">true</HaveLocalInterop>
   </PropertyGroup>
 
-  <!-- Builds net48 with only the .NET SDK (VS Code), no targeting pack needed -->
-  <ItemGroup>
-    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  <!-- CI / machines without Inventor: compile-time interop reference assemblies -->
+  <ItemGroup Condition="'$(HaveLocalInterop)' != 'true'">
+    <PackageReference Include="TylerWarner.Inventor.Api.Interop" Version="2025.*" />
   </ItemGroup>
 
-  <ItemGroup>
+  <ItemGroup Condition="'$(HaveLocalInterop)' == 'true'">
     <Reference Include="Autodesk.Inventor.Interop">
       <HintPath>$(InventorBin)\Autodesk.Inventor.Interop.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="System.Windows.Forms" />
   </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="MyInventorLogic.Tests" />
   </ItemGroup>
 
-  <Target Name="CopyToIlogicAdd" AfterTargets="Build">
+  <Target Name="CopyToIlogicAdd" AfterTargets="Build" Condition="'$(HaveLocalInterop)' == 'true'">
     <Copy SourceFiles="$(TargetPath)"
           DestinationFolder="$(InventorBin)\iLogicAdd"
           SkipUnchangedFiles="true" />
