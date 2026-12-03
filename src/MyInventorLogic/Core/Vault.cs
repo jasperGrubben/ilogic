@@ -6,8 +6,8 @@ namespace MyInventorLogic.Flenzen
     {
         // vault item handling
         // DISABLE 1/2 Vault.cs / Compair.cs
-        public static bool CheckOutFile(string filePath)
-            => Execute(filePath, "VaultCheckoutTop");
+        //public static bool CheckOutFile(string filePath)
+        //    => Execute(filePath, "VaultCheckoutTop");
 
         // public static bool CheckInFile(string filePath)
         //     => Execute(filePath, "VaultCheckinTop");

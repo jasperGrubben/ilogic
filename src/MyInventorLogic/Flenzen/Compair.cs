@@ -76,11 +76,11 @@ namespace MyInventorLogic.Flenzen
             }
             if (!Files.IsLocked(task.OutputPath)) return true;
             // Disabled 2/2 Vault.cs / Compair.cs
-            if (!Vault.CheckOutFile(task.OutputPath))
-            {
-                AppLog.Show("Checkout failed: " + task.OutputPath);
-                return false;
-            }
+            //if (!Vault.CheckOutFile(task.OutputPath))
+            //{
+            //    AppLog.Show("Checkout failed: " + task.OutputPath);
+            //    return false;
+            //}
             return true;
         }
 
