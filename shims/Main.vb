@@ -1,5 +1,5 @@
 'C# DLL shim: paste this in the document rule. Build src first (see README).
-AddReference "MyInventorLogic"
+AddReference "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\dll\MyInventorLogic.dll"
 
 Sub Main()
     MyInventorLogic.Core.AppLog.ThisApp = ThisApplication
@@ -11,6 +11,5 @@ Sub Main()
         .InputFlangeWidth = Parameter("InputFlensBreedte"),
         .InputHoleDiameter = Parameter("InputGatDia")
     }
-
     MyInventorLogic.Bootstrap.Run(Parameter("Type"), model)
 End Sub
