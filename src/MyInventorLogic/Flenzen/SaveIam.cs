@@ -67,15 +67,8 @@ namespace MyInventorLogic.Flenzen
         // Oplossing van glitch kan een bestaande niet vinden
         private static void SetParameter(Inventor.AssemblyDocument asmDoc, ParameterValue setting)
         {
-            try
-            {
-                asmDoc.ComponentDefinition.Parameters[setting.Name].Expression =
-                    setting.Value.ToString(CultureInfo.CurrentCulture) + " mm";
-            }
-            catch
-            {
-                // ignore if not found
-            }
+            asmDoc.ComponentDefinition.Parameters[setting.Name].Expression =
+            setting.Value.ToString(CultureInfo.CurrentCulture) + " mm";
         }
 
         // functies van ingegeven naar model.

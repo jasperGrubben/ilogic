@@ -9,14 +9,27 @@ namespace MyInventorLogic
         public static void Run(string typeName, Input model)
         {
             var host = new RuleHost();
-            RegisterFeatures(host);
             host.Run(typeName, model);
+            switch (typeName)
+            {
+                case "flezen":
+                    FlenzenRegister(host);
+                    break;
+                case "blokje":
+                    BlokRegister(host);
+                    break;
+            }                
         }
 
         // nieuwe features hier registreren
-        private static void RegisterFeatures(RuleHost host)
+        //Intakes
+        private static void FlenzenRegister(RuleHost host)
         {
             host.Register("Flenzen", FlensRunner.Handle);
+        }
+        private static void BlokRegister(RuleHost host)
+        {
+            host.Register("Blokje", BlokRunner.Handle);
         }
     }
 }
