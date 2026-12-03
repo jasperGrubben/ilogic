@@ -1,3 +1,4 @@
+using MyInventorLogic.Core;
 using System;
 
 namespace MyInventorLogic.Flenzen

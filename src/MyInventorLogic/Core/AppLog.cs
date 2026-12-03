@@ -1,5 +1,5 @@
 using System.Windows.Forms;
-
+// w3schools + stack overflow
 namespace MyInventorLogic.Core
 {
     // App state en logging. Geen iLogic Logger: DLL context, dus eigen logfuncties.

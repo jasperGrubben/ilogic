@@ -1,4 +1,4 @@
-'Paths for the various templates and output files
+﻿'Paths for the various templates and output files
 Public Class FlensPaden
     'X/Y and output locations
     Public ReadOnly TemplateX As String =
@@ -29,3 +29,5 @@ Public Class FlensPaden
         Return True
     End Function
 End Class
+
+
