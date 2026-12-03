@@ -69,7 +69,7 @@ namespace MyInventorLogic.Flenzen
         {
             try
             {
-                asmDoc.ComponentDefinition.Parameters.Item(setting.Name).Expression =
+                asmDoc.ComponentDefinition.Parameters[setting.Name].Expression =
                     setting.Value.ToString(CultureInfo.CurrentCulture) + " mm";
             }
             catch

@@ -19,8 +19,7 @@ namespace MyInventorLogic.Flenzen
             {
                 Inventor.Document document = AppLog.ThisApp.Documents.Open(filePath, true);
                 document.Activate();
-                Inventor.ControlDefinition definition =
-                    AppLog.ThisApp.CommandManager.ControlDefinitions.Item(commandId);
+                Inventor.ControlDefinition definition = AppLog.ThisApp.CommandManager.ControlDefinitions[commandId];
                 if (!definition.Enabled)
                 {
                     AppLog.Error(commandId + " is not enabled for: " + filePath);

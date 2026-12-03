@@ -111,7 +111,7 @@ namespace MyInventorLogic.Flenzen
         {
             Inventor.Parameters parameters = partDoc.ComponentDefinition.Parameters;
             foreach (ParameterValue setting in task.Settings)
-                parameters.Item(setting.Name).Expression = NumberHelper.MmText(setting.Value);
+                parameters[setting.Name].Expression = NumberHelper.MmText(setting.Value);
         }
     }
 }
