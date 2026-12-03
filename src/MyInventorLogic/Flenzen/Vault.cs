@@ -1,3 +1,5 @@
+using MyInventorLogic.Core;
+
 namespace MyInventorLogic.Flenzen
 {
     public static class Vault

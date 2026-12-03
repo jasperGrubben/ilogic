@@ -1,3 +1,5 @@
+using MyInventorLogic.Core;
+
 namespace MyInventorLogic.Flenzen
 {
     // Flenzen feature: paths for the templates and output files.

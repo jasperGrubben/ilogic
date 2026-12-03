@@ -1,3 +1,5 @@
+using MyInventorLogic.Core;
+
 namespace MyInventorLogic.Flenzen
 {
     // Flenzen feature: orchestration, registered in Bootstrap.
