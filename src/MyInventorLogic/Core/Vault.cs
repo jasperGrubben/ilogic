@@ -1,4 +1,4 @@
-//using MyInventorLogic.Core;
+using MyInventorLogic.Core;
 
 namespace MyInventorLogic.Flenzen
 {
