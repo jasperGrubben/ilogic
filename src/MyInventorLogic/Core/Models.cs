@@ -7,6 +7,7 @@ namespace MyInventorLogic.Core
     {
         public double InputLength { get; set; }
         public double InputWidth { get; set; }
+        public double InputHeight { get; set; }
         public double InputFlangeHeight { get; set; }
         public double InputFlangeWidth { get; set; }
         public double InputHoleDiameter { get; set; }
@@ -14,6 +15,9 @@ namespace MyInventorLogic.Core
         public bool IsValid
             => InputLength > 0 && InputWidth > 0 && InputFlangeHeight > 0
                && InputFlangeWidth > 0 && InputHoleDiameter > 0;
+
+        public bool IsBlockValid
+            => InputLength > 0 && InputWidth > 0 && InputHeight > 0;
 
         public bool IsSquare => InputLength == InputWidth;
     }
@@ -63,5 +67,9 @@ namespace MyInventorLogic.Core
             => FileNumber(model.InputLength) + "x" + FileNumber(model.InputWidth) + "_"
                + FileNumber(model.InputFlangeHeight) + "_" + FileNumber(model.InputFlangeWidth) + "_"
                + FileNumber(model.InputHoleDiameter);
+
+        public static string BlockFileKey(Input model)
+            => FileNumber(model.InputLength) + "x" + FileNumber(model.InputWidth) + "x"
+               + FileNumber(model.InputHeight);
     }
 }

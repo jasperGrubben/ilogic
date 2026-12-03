@@ -17,6 +17,16 @@ namespace MyInventorLogic.Tests
             Assert.Equal("500x300_120_80_12", NumberHelper.FileKey(model));
         }
 
+        [Fact]
+        public void BlockFileKey_UsesLengthWidthAndHeight()
+        {
+            var model = new Input
+            {
+                InputLength = 500, InputWidth = 300, InputHeight = 120
+            };
+            Assert.Equal("500x300x120", NumberHelper.BlockFileKey(model));
+        }
+
         [Theory]
         [InlineData(0, 0, 0, 0, 0, false)]
         [InlineData(500, 300, 120, 80, 12, true)]
@@ -29,6 +39,19 @@ namespace MyInventorLogic.Tests
                 InputFlangeWidth = flangeWidth, InputHoleDiameter = holeDiameter
             };
             Assert.Equal(expected, model.IsValid);
+        }
+
+        [Theory]
+        [InlineData(500, 300, 120, true)]
+        [InlineData(500, 300, 0, false)]
+        public void IsBlockValid_RequiresOnlyPositiveBlockDimensions(
+            double length, double width, double height, bool expected)
+        {
+            var model = new Input
+            {
+                InputLength = length, InputWidth = width, InputHeight = height
+            };
+            Assert.Equal(expected, model.IsBlockValid);
         }
     }
 

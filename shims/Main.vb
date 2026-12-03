@@ -4,12 +4,20 @@ AddReference "L:\CAD_Conf2025\Inventor 2025\Design Data\iLogic\Flenzen\dll\MyInv
 Sub Main()
     MyInventorLogic.Core.AppLog.ThisApp = ThisApplication
 
-    Dim model As New MyInventorLogic.Core.Input With {
-        .InputLength = Parameter("InputLengte"),
-        .InputWidth = Parameter("InputBreedte"),
-        .InputFlangeHeight = Parameter("InputFlensHoogte"),
-        .InputFlangeWidth = Parameter("InputFlensBreedte"),
-        .InputHoleDiameter = Parameter("InputGatDia")
-    }
-    MyInventorLogic.Bootstrap.Run(Parameter("Type"), model)
+    Dim typeName As String = Parameter("Type")
+    Dim model As New MyInventorLogic.Core.Input
+
+    If String.Equals(typeName, "Blokje", StringComparison.OrdinalIgnoreCase) Then
+        model.InputLength = Parameter("Lengte")
+        model.InputWidth = Parameter("Breedte")
+        model.InputHeight = Parameter("Hoogte")
+    Else
+        model.InputLength = Parameter("InputLengte")
+        model.InputWidth = Parameter("InputBreedte")
+        model.InputFlangeHeight = Parameter("InputFlensHoogte")
+        model.InputFlangeWidth = Parameter("InputFlensBreedte")
+        model.InputHoleDiameter = Parameter("InputGatDia")
+    End If
+
+    MyInventorLogic.Bootstrap.Run(typeName, model)
 End Sub

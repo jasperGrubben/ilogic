@@ -1,13 +1,14 @@
 # ilogic
 
-Autodesk Inventor automation: flange (Flenzen) assembly processing, with Vault
-checkout, template-based part generation and assembly save copies.
+Autodesk Inventor automation: flange (Flenzen) assembly processing and
+dimension-based block (Blokje) IPT generation, with Vault checkout for flanges.
 
 Two implementations of the same framework, side by side:
 
 - `rules/V3/` : VB framework, loaded in documents via `AddVbFile` from the
-  `L:\CAD_Conf2025\...` rule folder. The currently active one.
-- `src/` : C# class library + `shims/` + tests. The C# port.
+  `L:\CAD_Conf2025\...` rule folder. Flens remains in VB; Blokje is dispatched
+  from its `Main.vb` entry to the C# DLL.
+- `src/` : C# class library + `shims/` + tests. The C# port, including Blokje.
 
 ## Framework shape (both versions)
 
@@ -33,8 +34,12 @@ CI: `.github/workflows/build.yml` builds and tests every push/PR to main.
 
 ## Run it
 
-Paste `shims/Main.vb` into the document iLogic rule. It reads the parameters,
-builds the `Input` model, and calls `Bootstrap.Run(type, model)`.
+For the standalone C# path, paste `shims/Main.vb` into the document iLogic rule.
+The active V3 rule can also dispatch `Type = "Blokje"` to the C# DLL.
+
+For `Type = "Blokje"`, this C# shim reads `Lengte`, `Breedte`, and `Hoogte`.
+The C# feature creates an IPT named `lengthxwidthxheight.ipt` in the `blokje`
+output folder, using `blokje.ipt` as its template.
 
 ## Conventions
 
