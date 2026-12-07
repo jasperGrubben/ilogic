@@ -7,6 +7,7 @@ namespace MyInventorLogic
     // Entry point for the iLogic shims. The shim reads parameters and calls Run.
     public static class Bootstrap
     {
+        //voorbeeld
         public static void Run(string typeName, Input model)
         {
             var host = new RuleHost();
