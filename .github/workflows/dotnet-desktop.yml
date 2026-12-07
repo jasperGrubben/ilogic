@@ -1,4 +1,4 @@
-name: .NET Desktop Build and Test
+name: .NET Desktop Build
 
 on:
   push:
@@ -27,10 +27,17 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Restore
-        run: dotnet restore tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj
+        run: dotnet restore MyInventorLogic.sln
 
       - name: Build
-        run: dotnet build tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj --configuration ${{ matrix.configuration }} --no-restore
+        run: dotnet build MyInventorLogic.sln --configuration ${{ matrix.configuration }} --no-restore
 
       - name: Test
-        run: dotnet test tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj --configuration ${{ matrix.configuration }} --no-build
+        run: dotnet test MyInventorLogic.sln --configuration ${{ matrix.configuration }} --no-build
+
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: MyInventorLogic-${{ matrix.configuration }}
+          path: src/MyInventorLogic/bin/${{ matrix.configuration }}/*.dll
+          if-no-files-found: error
