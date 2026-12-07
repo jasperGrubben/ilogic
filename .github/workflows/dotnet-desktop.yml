@@ -39,5 +39,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: MyInventorLogic-${{ matrix.configuration }}
-          path: src/MyInventorLogic/bin/${{ matrix.configuration }}/*.dll
+          path: src/MyInventorLogic/bin/${{ matrix.configuration }}/**/*.dll
           if-no-files-found: error
