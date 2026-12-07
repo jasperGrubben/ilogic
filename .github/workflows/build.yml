@@ -8,12 +8,9 @@ on:
 
 jobs:
   build:
-  
     runs-on: windows-latest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup .NET 8
         uses: actions/setup-dotnet@v4
@@ -21,16 +18,10 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Restore
-        run: dotnet restore tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj
+        run: dotnet restore MyInventorLogic.sln
 
       - name: Build
-        run: dotnet build tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj --configuration Release --no-restore
-
-      - name: Upload DLL
-        uses: actions/upload-artifact@v4
-        with:
-          name: MyInventorLogic
-          path: src/MyInventorLogic/bin/Release/net8.0-windows/MyInventorLogic.dll
+        run: dotnet build MyInventorLogic.sln -c Release --no-restore
 
       - name: Test
-        run: dotnet test tests/MyInventorLogic.Tests/MyInventorLogic.Tests.csproj --configuration Release --no-build --verbosity normal
+        run: dotnet test MyInventorLogic.sln -c Release --no-build --verbosity normal
